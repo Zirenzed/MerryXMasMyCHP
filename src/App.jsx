@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, Gift, Heart, Image, Mail, Moon, Sparkles, Star } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Gift, Heart, Image, Mail, Moon, Sparkles, Star, Volume2, VolumeX } from 'lucide-react'
+import { useMusic } from './lib/useMusic'
 import { Sky } from './components/Scenery'
 import { Finale, Gifts, Hero, Letter, Little, Memories, Story } from './chapters/Chapters'
 
@@ -17,13 +18,17 @@ const chapters = [
 export default function App() {
   const [i, setI] = useState(0)
   const Chapter = chapters[i][2]
+  const music = useMusic()
   useEffect(() => { window.scrollTo(0, 0) }, [i])
   return (
     <MotionConfig reducedMotion="user">
       <Sky />
+      <button className="music" onClick={music.toggle} aria-pressed={music.playing} aria-label={music.playing ? 'ปิดเพลง' : 'เปิดเพลง'}>
+        {music.playing ? <Volume2 size={20} /> : <VolumeX size={20} />}
+      </button>
       <AnimatePresence mode="wait">
         <motion.main key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: .4 }}>
-          <Chapter next={() => setI(1)} restart={() => setI(0)} />
+          <Chapter next={() => { music.play(); setI(1) }} restart={() => setI(0)} />
         </motion.main>
       </AnimatePresence>
       {i > 0 && (

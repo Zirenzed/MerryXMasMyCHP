@@ -4,6 +4,8 @@ export const content = {
   title: 'Our Christmas Story, Chompoo',
   recipient: 'ชมพู่',
   anniversary: { year: 2023, month: 5, day: 17 },
+  // เว้นว่าง = เพลงกล่องดนตรีในตัว, หรือวางไฟล์ใน public/ แล้วใส่ 'song.mp3'
+  music: { src: '' },
   hero: {
     eyebrow: 'A Little Christmas Magic…',
     heading: 'Our Christmas Story',
